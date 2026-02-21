@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kundan Store | Premium Dry Fruits & Snacks</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8f8f8; color: #1a1a1a; overflow-x: hidden; }
+        
+        /* Hero Background with Dark Overlay */
+        .hero-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('store.jpg'); /* Ensure store.jpg is in the folder */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* 3D Glass Card Style */
+        .tilt-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transform-style: preserve-3d;
+            transform: perspective(1000px);
+        }
+
+        /* Floating Animation for Button */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+            100% { transform: translateY(0px); }
+        }
+        .float-anim { animation: float 4s ease-in-out infinite; }
+
+        .tracking-tighter { letter-spacing: -0.05em; }
+    </style>
+</head>
+<body class="relative">
+
+    <nav class="fixed top-0 w-full z-50 bg-white/90 backdrop-blur-md border-b border-gray-200 py-4 px-6 md:px-12 flex justify-between items-center shadow-sm">
+        <div class="text-2xl font-black uppercase tracking-tighter text-green-900 flex items-center gap-2">
+            <span class="bg-[#FFD700] px-2 rounded">K</span> Kundan.
+        </div>
+        <div class="flex items-center gap-6">
+            <button onclick="toggleLogin()" class="flex items-center gap-2 font-bold hover:text-green-700 transition">
+                <i class="fa-solid fa-user"></i> <span class="hidden md:inline">Login</span>
+            </button>
+            <button onclick="toggleCart()" class="relative flex items-center gap-2 font-bold hover:text-green-700 transition">
+                <i class="fa-solid fa-cart-shopping text-xl"></i>
+                <span id="cart-count" class="absolute -top-2 -right-2 bg-[#FFD700] text-black text-xs w-5 h-5 flex items-center justify-center rounded-full font-bold">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <section class="min-h-screen flex items-center px-6 md:px-16 hero-bg text-white pt-20">
+        <div class="container mx-auto z-10">
+            <div class="overflow-hidden">
+                <h1 class="reveal-text text-[14vw] font-black leading-[0.85] uppercase tracking-tighter drop-shadow-2xl">
+                    KUNDAN
+                </h1>
+            </div>
+            <div class="overflow-hidden">
+                <h1 class="reveal-text text-[14vw] font-black leading-[0.85] uppercase tracking-tighter text-[#FFD700] drop-shadow-2xl">
+                    STORE
+                </h1>
+            </div>
+            <p class="mt-8 text-xl md:text-2xl max-w-xl text-gray-100 font-medium italic drop-shadow-md">
+                "Authentic Taste of Arrah. Serving Premium Packaged Snacks & Dry Fruits since years."
+            </p>
+            <button onclick="document.getElementById('products').scrollIntoView()" class="mt-10 px-10 py-4 bg-[#FFD700] text-black font-bold rounded-full text-lg shadow-xl hover:scale-105 transition-transform float-anim">
+                Shop Now ↗
+            </button>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-[#f3f4f6]">
+        <div class="container mx-auto">
+            <h2 class="text-4xl font-black uppercase mb-12 text-green-900 border-l-8 border-[#FFD700] pl-4">Our Collections</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                
+                <div class="tilt-card p-4 rounded-3xl text-center cursor-pointer group" data-tilt data-tilt-glare data-tilt-max-glare="0.3">
+                    <div class="h-40 rounded-2xl overflow-hidden mb-4 bg-white border border-gray-100">
+                        <img src="namkeenpacks.jpg" alt="Namkeen" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-800">Namkeen Packs</h3>
+                </div>
+                
+                <div class="tilt-card p-4 rounded-3xl text-center cursor-pointer group" data-tilt data-tilt-glare data-tilt-max-glare="0.3">
+                    <div class="h-40 rounded-2xl overflow-hidden mb-4 bg-white border border-gray-100">
+                        <img src="ghee.jpg" alt="Pure Ghee" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-800">Pure Ghee</h3>
+                </div>
+
+                <div class="tilt-card p-4 rounded-3xl text-center cursor-pointer group" data-tilt data-tilt-glare data-tilt-max-glare="0.3">
+                    <div class="h-40 rounded-2xl overflow-hidden mb-4 bg-white border border-gray-100">
+                        <img src="dryfruit.jpg" alt="Dry Fruits" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-800">Dry Fruit Boxes</h3>
+                </div>
+
+                <div class="tilt-card p-4 rounded-3xl text-center cursor-pointer group" data-tilt data-tilt-glare data-tilt-max-glare="0.3">
+                    <div class="h-40 rounded-2xl overflow-hidden mb-4 bg-white border border-gray-100">
+                        <img src="gift hamper.jpg" alt="Hampers" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-800">Gift Hampers</h3>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="products" class="py-24 px-6 bg-white">
+        <div class="container mx-auto">
+            <h2 class="text-6xl font-black text-center uppercase mb-20 tracking-tighter text-green-900">
+                Best Sellers <span class="text-[#FFD700]">.</span>
+            </h2>
+            
+            <div class="grid md:grid-cols-3 gap-10">
+                
+                <div class="tilt-card p-6 rounded-[2rem] relative group" data-tilt data-tilt-scale="1.02">
+                    <div class="absolute top-6 right-6 bg-[#FFD700] text-black text-xs font-bold px-3 py-1 rounded-full uppercase z-20 shadow-md">Bestseller</div>
+                    <div class="h-64 rounded-2xl overflow-hidden mb-6 bg-gray-50 border border-gray-100">
+                        <img src="samosa.jpg" alt="Mini Samosa" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900">Mini Dry Samosa</h3>
+                            <p class="text-gray-500 text-sm">Family Pack (500g)</p>
+                        </div>
+                        <span class="text-2xl font-black text-green-800">₹180</span>
+                    </div>
+                    <button onclick="addToCart('Mini Dry Samosa', 180)" class="w-full py-4 bg-black text-white font-bold rounded-xl hover:bg-green-700 transition-colors shadow-lg">Add to Cart</button>
+                </div>
+
+                <div class="tilt-card p-6 rounded-[2rem] relative group" data-tilt data-tilt-scale="1.02">
+                    <div class="h-64 rounded-2xl overflow-hidden mb-6 bg-gray-50 border border-gray-100">
+                        <img src="kaju.jpg" alt="Premium Kaju" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900">Premium Kaju</h3>
+                            <p class="text-gray-500 text-sm">W-240 Vacuum Pack (250g)</p>
+                        </div>
+                        <span class="text-2xl font-black text-green-800">₹380</span>
+                    </div>
+                    <button onclick="addToCart('Premium Kaju', 380)" class="w-full py-4 bg-black text-white font-bold rounded-xl hover:bg-green-700 transition-colors shadow-lg">Add to Cart</button>
+                </div>
+
+                <div class="tilt-card p-6 rounded-[2rem] relative group" data-tilt data-tilt-scale="1.02">
+                    <div class="h-64 rounded-2xl overflow-hidden mb-6 bg-gray-50 border border-gray-100">
+                        <img src="gulabjamoon.jpg" alt="Gulab Jamun" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900">Gulab Jamun Tin</h3>
+                            <p class="text-gray-500 text-sm">1kg Gift Tin</p>
+                        </div>
+                        <span class="text-2xl font-black text-green-800">₹240</span>
+                    </div>
+                    <button onclick="addToCart('Gulab Jamun Tin', 240)" class="w-full py-4 bg-black text-white font-bold rounded-xl hover:bg-green-700 transition-colors shadow-lg">Add to Cart</button>
+                </div>
+
+                <div class="tilt-card p-6 rounded-[2rem] relative group" data-tilt data-tilt-scale="1.02">
+                    <div class="h-64 rounded-2xl overflow-hidden mb-6 bg-gray-50 border border-gray-100">
+                        <img src="soanpapdi.jpg" alt="Soan Papdi" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900">Desi Ghee Soan Papdi</h3>
+                            <p class="text-gray-500 text-sm">Festive Box (500g)</p>
+                        </div>
+                        <span class="text-2xl font-black text-green-800">₹210</span>
+                    </div>
+                    <button onclick="addToCart('Soan Papdi', 210)" class="w-full py-4 bg-black text-white font-bold rounded-xl hover:bg-green-700 transition-colors shadow-lg">Add to Cart</button>
+                </div>
+
+                <div class="tilt-card p-6 rounded-[2rem] relative group" data-tilt data-tilt-scale="1.02">
+                    <div class="h-64 rounded-2xl overflow-hidden mb-6 bg-gray-50 border border-gray-100">
+                        <img src="navratan.jpg" alt="Namkeen" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900">Navratan Mixture</h3>
+                            <p class="text-gray-500 text-sm">Spicy Pack (400g)</p>
+                        </div>
+                        <span class="text-2xl font-black text-green-800">₹110</span>
+                    </div>
+                    <button onclick="addToCart('Navratan Mixture', 110)" class="w-full py-4 bg-black text-white font-bold rounded-xl hover:bg-green-700 transition-colors shadow-lg">Add to Cart</button>
+                </div>
+
+                <div class="tilt-card p-6 rounded-[2rem] relative group" data-tilt data-tilt-scale="1.02">
+                    <div class="h-64 rounded-2xl overflow-hidden mb-6 bg-gray-50 border border-gray-100">
+                        <img src="almond.jpg" alt="Almonds" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900">California Almonds</h3>
+                            <p class="text-gray-500 text-sm">Zipper Pouch (500g)</p>
+                        </div>
+                        <span class="text-2xl font-black text-green-800">₹480</span>
+                    </div>
+                    <button onclick="addToCart('Almonds', 480)" class="w-full py-4 bg-black text-white font-bold rounded-xl hover:bg-green-700 transition-colors shadow-lg">Add to Cart</button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-20 px-6 bg-white border-t border-gray-200">
+        <div class="container mx-auto grid md:grid-cols-2 gap-12">
+            <h2 class="text-7xl font-black text-green-900 leading-none tracking-tighter">ORDER <br> ONLINE</h2>
+            <div class="grid grid-cols-2 gap-8 text-sm uppercase font-bold tracking-widest text-gray-500">
+                <div>
+                    <h4 class="text-black mb-4">Store Location</h4>
+                    <p>Shivganj / Gopali Chowk</p>
+                    <p>Arrah, Bihar</p>
+                </div>
+                <div>
+                    <h4 class="text-black mb-4">Support</h4>
+                    <p>+91 83403 45687</p>
+                    <p>help@kundanstore.com</p>
+                </div>
+            </div>
+        </div>
+        <div class="container mx-auto mt-20 pt-8 border-t flex justify-between text-xs opacity-40">
+            <p>© 2026 Kundan Store</p>
+            <p>Developed by Yuvraj Sharma</p>
+        </div>
+    </footer>
+
+    <div id="cart-modal" class="fixed inset-0 z-[60] hidden">
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" onclick="toggleCart()"></div>
+        <div class="absolute right-0 top-0 h-full w-full md:w-[400px] bg-white shadow-2xl p-6 flex flex-col transition-transform duration-300">
+            <div class="flex justify-between items-center mb-6 border-b pb-4">
+                <h2 class="text-2xl font-black uppercase text-green-900">Your Cart</h2>
+                <button onclick="toggleCart()" class="text-2xl hover:text-red-500">&times;</button>
+            </div>
+            <div id="cart-items" class="flex-1 overflow-y-auto space-y-4">
+                <p class="text-gray-500 text-center mt-10">Your cart is empty.</p>
+            </div>
+            <div class="border-t pt-4 mt-4">
+                <div class="flex justify-between text-xl font-bold mb-4">
+                    <span>Total:</span>
+                    <span id="cart-total" class="text-green-800">₹0</span>
+                </div>
+                <button onclick="alert('Proceeding to Checkout...')" class="w-full py-4 bg-[#FFD700] font-bold rounded-xl shadow-lg hover:scale-105 transition-transform">Checkout Now</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="login-modal" class="fixed inset-0 z-[60] hidden flex items-center justify-center px-4">
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" onclick="toggleLogin()"></div>
+        <div class="bg-white rounded-[2rem] p-8 w-full max-w-md relative z-10 shadow-2xl tilt-card">
+            <button onclick="toggleLogin()" class="absolute top-4 right-6 text-2xl text-gray-400 hover:text-black">&times;</button>
+            <h2 class="text-3xl font-black text-center mb-2 text-green-900">Login</h2>
+            <p class="text-center text-gray-500 mb-8">Enter your mobile number to get OTP</p>
+            <form class="space-y-4">
+                <input type="tel" placeholder="+91 99999 XXXXX" class="w-full p-4 bg-gray-50 rounded-xl border border-gray-200 focus:outline-none focus:border-green-600">
+                <button type="button" onclick="alert('OTP Sent!')" class="w-full py-4 bg-green-900 text-white font-bold rounded-xl hover:bg-green-800 transition-colors shadow-lg">Get OTP</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+    <script>
+        // Init 3D Tilt
+        VanillaTilt.init(document.querySelectorAll("[data-tilt]"), {
+            max: 12,
+            speed: 400,
+            glare: true,
+            "max-glare": 0.2,
+            scale: 1.02
+        });
+
+        // Animations
+        gsap.from(".reveal-text", { duration: 1.5, y: 300, ease: "power4.out", stagger: 0.2 });
+
+        // Cart Logic
+        let cart = [];
+        function addToCart(name, price) {
+            cart.push({ name, price });
+            updateCartUI();
+            
+            // Optional: Shake animation on cart icon
+            gsap.from("#cart-count", { duration: 0.5, scale: 1.5, ease: "elastic.out(1, 0.3)" });
+        }
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+        function updateCartUI() {
+            const container = document.getElementById('cart-items');
+            const totalEl = document.getElementById('cart-total');
+            document.getElementById('cart-count').innerText = cart.length;
+            
+            if(cart.length === 0) {
+                container.innerHTML = '<p class="text-gray-500 text-center mt-10">Your cart is empty.</p>';
+                totalEl.innerText = "₹0";
+                return;
+            }
+            
+            let html = '';
+            let total = 0;
+            cart.forEach((item, index) => {
+                total += item.price;
+                html += `
+                    <div class="flex justify-between items-center bg-gray-50 p-3 rounded-xl border border-gray-200 animation-fade-in">
+                        <div><p class="font-bold text-sm text-gray-800">${item.name}</p><p class="text-xs text-gray-500">₹${item.price}</p></div>
+                        <button onclick="removeFromCart(${index})" class="text-red-500 text-sm font-bold hover:text-red-700">Remove</button>
+                    </div>`;
+            });
+            container.innerHTML = html;
+            totalEl.innerText = "₹" + total;
+        }
+        function toggleCart() { document.getElementById('cart-modal').classList.toggle('hidden'); }
+        function toggleLogin() { document.getElementById('login-modal').classList.toggle('hidden'); }
+    </script>
+</body>
+</html>
